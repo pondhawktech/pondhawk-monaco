@@ -7,6 +7,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait before taking a new version: a malicious release is often found within days. Security updates do not wait.
+    cooldown:
+      default-days: 7
     groups:
       nuget-minor-and-patch:
         update-types: [minor, patch]
@@ -19,3 +22,15 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "System.*"
         update-types: ["version-update:semver-major"]
+
+  # GitHub Actions: the workflows pin full commit SHAs, so updates come only from here.
+  # One grouped PR a week, major updates included.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
